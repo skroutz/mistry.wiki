@@ -1,1 +1,1 @@
-Welcome to the builder wiki!
+Welcome to the mistry wiki!
