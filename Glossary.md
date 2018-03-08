@@ -1,4 +1,4 @@
-This file contains common terms of builder that are seen throughout the codebase or the documentation.
+This file contains common terms of mistry that are seen throughout the codebase or the documentation.
 
 - `Job`: The core unit of work. Represents something that needs to be executed
   in order to produce the desired outcome (e.g., "run command X and put the
