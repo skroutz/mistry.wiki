@@ -1,13 +1,17 @@
 This page contains information about how build and projects data are laid out in the file system.
 
-There are (2) directories that are key to mistry:
+There are (2) directories that are key to mistry: the "data" and the "projects" directory.
 
 ## Data directory
 
-This is the directory where the build artifacts are placed.
+This directory contains:
 
-Given a project named "foo", the data directory look like this:
+- the build artifacts
+- build logs
+- build result metadata (exit code, status etc.)
 
+Given a project named "foo" and the `data_path` set to `/var/lib/mistry/data`,
+an example data directory look like this:
 
 ```shell
 /var/lib/mistry/data/
@@ -39,12 +43,10 @@ Given a project named "foo", the data directory look like this:
 ```
 
 
-Controlled by the setting `data_path`.
-this is where the artifacts are to be placed
 
 
+## Projects directory
 
+This is where the job execution environments exist, in the form of Docker images. For an example, take a look at the [project directory used in the tests](https://github.com/skroutz/mistry/tree/master/testdata/projects).
 
-## Projects path
-
-Denoted by the setting `projects_path`.
+It is set via the `projects_path` setting.
