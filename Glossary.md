@@ -8,6 +8,5 @@ This file contains common terms of mistry that are seen throughout the codebase 
   The project contains all the information for preparing the environment in
   which its jobs are to be executed.
 - **Worker**: Those that execute the jobs.
-- **Artifact**: The result of an executed job. Essentially the output of the workers.
-- **HTTP Server**: This is how users interact with the service. Jobs are created
-  and enqueued via an HTTP endpoint.
+- **Artifacts**: The result of an executed job. Essentially the output of the workers.
+- **Server**: The HTTP server is the entrypoint to the service. Users enqueue `Jobs` by issuing requests to the server.
