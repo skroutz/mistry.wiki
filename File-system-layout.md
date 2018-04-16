@@ -42,7 +42,13 @@ an example data directory look like this:
   # ...
 ```
 
+The `data` directories in the host are mounted at `/data` inside job execution containers. For example, the container of the job `48f96a9...` would have `/var/lib/mistry/data/foo/pending/48f96a905fa3de9dc150d28973233bd6d83cb3349812946b4013e2d82fce9504/data` mounted at `/data`.
 
+This path is where all the magic happens and it contains (3) sub-directories:
+
+1. `/data/artifacts/`: contains build results (aka. artifacts). These are the contents that are served when someone uses `mistry-cli`
+2. `/data/cache/`: contains contents that are used for caching purposes, written from previous builds. Files that should be retained between builds and are _not_ part of the artifacts should be placed here.
+3. `/data/params/`: contains the job parameters
 
 
 ## Projects directory
