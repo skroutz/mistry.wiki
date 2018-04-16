@@ -1,13 +1,10 @@
 *mistry* can cache contents between builds. Depending on the project, this may speed up jobs significantly. Additionally, the cache is the means to achieve incremental building.
 
+Prerequisites:
 
-How it works
-------------------------------------------------------------------------------------------------------
-Inside the container of each executed job, there is `/data`. This path is where all the magic happens, it contains (3) sub-directories:
+- [File system layout](https://github.com/skroutz/mistry/wiki/File-system-layout)
 
-1. `/data/artifacts/`: contains build results (aka. artifacts). These are the contents that are served when someone uses `mistry-cli`
-2. `/data/cache/`: contains contents that are used for caching purposes, written from previous builds. Files that should be retained between builds and are _not_ part of the artifacts should be placed here.
-3. `/data/params/`: contains the job parameters
+
 
 
 
