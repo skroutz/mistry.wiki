@@ -39,7 +39,7 @@ Sample usage
 To illustrate this with an example, let's assume a project that just writes the string "bar" to a file named *foo.txt* and produces an additional file for cache purposes, _bar.txt_ (its contents are irrelevant but let's assume it contains cache data). We schedule a job of this project passing it a group so that the cache is enabled:
 
 ```shell
-$ mistry-cli build --project projectx --group abc
+$ mistry build --project projectx --group abc
 ```
 
 After the build completes we can see in the host the data path of this job containing the following:
@@ -60,7 +60,7 @@ $ tree /var/lib/mistry/data/foo/ready/var/lib/mistry/data/projectx/ready
 Now let's assume that another job of the same project is scheduled:
 
 ```shell
-$ mistry-cli build --project projectx --group abc -- --cachebust=$RANDOM
+$ mistry build --project projectx --group abc -- --cachebust=$RANDOM
 ```
 
 Note: the *cachebust* parameter is passed only for demonstration purposes, so that the job is not considered identical to the previous one (ie. bypass the result cache) - the name and value are both irrelevant.
