@@ -86,7 +86,7 @@ FAQ
 
 A: Yes.
 
-**Q: Why are artifacts from previous builds are also retained?**
+**Q: Why are artifacts from previous builds also retained?**
 
-A: Because it they may be used to achieve incremental building (many build tools do not re-build artifacts when they are already present).
+A: Because they may be used to achieve incremental building (many build tools do not re-build artifacts when they are already present).
 
