@@ -12,7 +12,7 @@ space.
 
 To use the `btrfs` adapter, the `build_path` setting should point to a path located in a
 Btrfs partition and the [btrfs](https://btrfs.wiki.kernel.org/index.php/Manpage/btrfs)
-cli should be installed in the system.
+CLI should be installed in the system.
 
 The `btrfs` adapter can be specified from the command-line:
 
