@@ -17,5 +17,5 @@ CLI should be installed in the system.
 The `btrfs` adapter can be specified when booting the server:
 
 ```shell
-$ mistry --config config.json --filesystem btrfs
+$ mistryd --config config.json --filesystem btrfs
 ```
