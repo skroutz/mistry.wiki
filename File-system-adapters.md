@@ -14,7 +14,7 @@ To use the `btrfs` adapter, the `build_path` setting should point to a path loca
 Btrfs partition and the [btrfs](https://btrfs.wiki.kernel.org/index.php/Manpage/btrfs)
 CLI should be installed in the system.
 
-The `btrfs` adapter can be specified from the command-line:
+The `btrfs` adapter can be specified when booting the server:
 
 ```shell
 $ mistry --config config.json --filesystem btrfs
