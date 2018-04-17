@@ -12,13 +12,31 @@ Prerequisites:
 
 Usage
 -------------------------------------------------------------------------------------------------------
-The cache is enabled on a per-job basis, simply by passing a value to the `group` option. The actual value can be anything, as long as it's the same between jobs.
+The cache is enabled on a per-job basis by passing a value to the `group` option. The actual value can be anything, as long as it's the same between jobs that want to use the same cache.
 
-Enabling the cache results in the *data* directory of the last completed job _of the same group_ being used as a starting point for the new job.
+Enabling the cache means that the *data* directory of the last completed job _of the same group_ will be used as the *data* directory for the new job.
 
-Example
+Given the following jobs that are executed sequentially:
+
+- Job A {project: X, group: foo}
+- Job B {project: X, group: bar}
+- Job C {project: X, group: foo}
+- Job D {project: X, group: bar}
+
+we have the following behavior:
+
+- Job A will start with an empty *data* directory, since it's the first job executed in project X with group `foo`
+- Job B will start with an empty *data* directory, since it's the first job executed in project X with group `bar`
+- Job C will start with the *data* directory from Job A, since it uses the same group as Job A.
+- Job D will start with the *data* directory from Job B, since it uses the same group as Job B.
+
+
+
+
+
+Sample usage
 ---------------------------------------------------------------------------------------------------------
-To illustrate this with an example, let's assume a project that just writes the string "bar" to a file named *foo.txt* and produces an additional file for cache purposes, named "bar.txt". We schedule a job of this project passing it a group so that the cache is enabled:
+To illustrate this with an example, let's assume a project that just writes the string "bar" to a file named *foo.txt* and produces an additional file for cache purposes, _bar.txt_ (its contents are irrelevant but let's assume it contains cache data). We schedule a job of this project passing it a group so that the cache is enabled:
 
 ```shell
 $ mistry-cli build --project projectx --group abc
@@ -68,7 +86,7 @@ FAQ
 
 A: Yes.
 
-**Q: Why are artifacts from previous builds are also retained?
+**Q: Why are artifacts from previous builds are also retained?**
 
 A: Because it they may be used to achieve incremental building (many build tools do not re-build artifacts when they are already present).
 
