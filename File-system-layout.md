@@ -1,6 +1,6 @@
-This page contains information about how build and projects data are laid out in the file system.
+This page contains information about how *mistry* data are laid out in the file system.
 
-There are (2) directories that are key to mistry: the "data" and the "projects" directory.
+There are (2) main categories of data: *build* data and the *project* data. These two categories are placed inside their respective directories: the "data" directory and the "projects" directory.
 
 ## Data directory
 
@@ -10,8 +10,8 @@ This directory contains:
 - build logs
 - build result metadata (exit code, status etc.)
 
-Given a project named "foo" and the `data_path` set to `/var/lib/mistry/data`,
-an example data directory look like this:
+Given a project named "foo" and `data_path` set to `/var/lib/mistry/data`,
+an example data directory looks like this:
 
 ```shell
 /var/lib/mistry/data/
@@ -26,18 +26,18 @@ an example data directory look like this:
     `-- ready # completed jobs
         |-- 589e9563457ed1cec9b1d33549fe1565eab51b0c839bb0c2d53ad476afa6503c # job ID
         |   |-- data
-        |   |   |-- artifacts # results of the build
-        |   |   |-- cache     # data persisted across builds for incremental building
-        |   |   `-- params    # job parameters (as files)
-        |   |-- out.log     # the log of the build
-        |   `-- result.json # metadata regarding the result of the build (exit code etc.)
+        |   |   |-- artifacts   # results of the build
+        |   |   |-- cache       # data persisted across builds for incremental building
+        |   |   `-- params      # job parameters (as files)
+        |   |-- out.log         # the log of the build
+        |   |-- build_info.json # metadata regarding the result of the build (exit code etc.)
         |-- 645d23ee67b17f091eeba36536898d3519dd89676077bfdb1f90b9be075ef665
         |   |-- data
         |   |   |-- artifacts
         |   |   |-- cache
         |   |   `-- params
         |   |-- out.log
-        |   `-- result.json
+        |   |-- build_info.json
 `-- projectB
   # ...
 ```
