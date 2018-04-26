@@ -14,15 +14,17 @@ Given a project named "foo" and `data_path` set to `/var/lib/mistry/data`,
 an example data directory looks like this:
 
 ```shell
-/var/lib/mistry/data/
+/var/lib/mistry/data/: $ tree foo
 `-- foo # project name
+    |-- latest -> /var/lib/mistry/data/foo/ready/589e9... # symlink to the latest completed build
     |-- pending # currently running jobs
-        |-- 48f96a905fa3de9dc150d28973233bd6d83cb3349812946b4013e2d82fce9504
-        |   |-- data
-        |   |   |-- artifacts
-        |   |   |-- cache
-        |   |   `-- params
-        |   |-- out.log
+    |   |-- 48f96a905fa3de9dc150d28973233bd6d83cb3349812946b4013e2d82fce9504
+    |   |   |-- data
+    |   |   |   |-- artifacts
+    |   |   |   |-- cache
+    |   |   |   `-- params
+    |   |   |-- out.log
+    |   |   `-- build_info.json
     `-- ready # completed jobs
         |-- 589e9563457ed1cec9b1d33549fe1565eab51b0c839bb0c2d53ad476afa6503c # job ID
         |   |-- data
@@ -30,14 +32,14 @@ an example data directory looks like this:
         |   |   |-- cache       # data persisted across builds for incremental building
         |   |   `-- params      # job parameters (as files)
         |   |-- out.log         # the log of the build
-        |   |-- build_info.json # metadata regarding the result of the build (exit code etc.)
-        |-- 645d23ee67b17f091eeba36536898d3519dd89676077bfdb1f90b9be075ef665
-        |   |-- data
-        |   |   |-- artifacts
-        |   |   |-- cache
-        |   |   `-- params
-        |   |-- out.log
-        |   |-- build_info.json
+        |   `-- build_info.json # metadata regarding the result of the build (exit code etc.)
+        `-- 645d23ee67b17f091eeba36536898d3519dd89676077bfdb1f90b9be075ef665
+            |-- data
+            |   |-- artifacts
+            |   |-- cache
+            |   `-- params
+            |-- out.log
+            `-- build_info.json
 `-- projectB
   # ...
 ```
