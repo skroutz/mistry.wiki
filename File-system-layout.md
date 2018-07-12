@@ -55,6 +55,6 @@ This path is where all the magic happens and it contains (3) sub-directories:
 
 ## Projects directory
 
-This is where the job execution environments exist, in the form of Docker images. For an example, take a look at the [project directory used in the tests](https://github.com/skroutz/mistry/tree/master/testdata/projects).
+This is where the job execution environments exist, in the form of Docker images. For an example, take a look at the [project directory used in the tests](https://github.com/skroutz/mistry/tree/master/cmd/mistryd/testdata/projects).
 
 It is set via the `projects_path` setting.
