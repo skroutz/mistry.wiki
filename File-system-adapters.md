@@ -1,4 +1,4 @@
-File system adapters are those who tell *mistry* what commands to use in order to manage build data.
+File system adapters are those who tell *mistry* what commands to use in order to manage the filesystem where build artifacts are persisted to.
 
 By default, mistry uses the `plain` file system adapter, which means it uses
 plain old `cp` and `rm` builtins under the hood. While this is a portable and sane default
