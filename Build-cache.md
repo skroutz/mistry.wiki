@@ -12,7 +12,7 @@ Prerequisites:
 
 Usage
 -------------------------------------------------------------------------------------------------------
-The cache is enabled on a per-job basis by passing a value to the `group` option. The actual value can be anything, as long as it's the same between jobs that want to use the same cache.
+The cache is enabled on a per-job basis by passing a value to the `group` option when scheduling a build. The actual value can be anything, as long as it's the same between jobs that want to use the same cache.
 
 Enabling the cache means that the *data* directory of the last completed job _of the same group_ will be used as the *data* directory for the new job.
 
